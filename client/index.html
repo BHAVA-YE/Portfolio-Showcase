@@ -6,225 +6,284 @@
     <title>Portfolio - MERN Developer</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons (as script) -->
+    <!-- Google Fonts: Space Grotesk for that Brutalist feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Outfit:wght@900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root {
-            --primary: #8b5cf6;
-            --background: #020617;
-            --secondary: #1e293b;
-            --text-muted: #94a3b8;
-            --text-light: #f1f5f9;
+            --neon-cyan: #00f2ff;
+            --neon-magenta: #ff00ff;
+            --bg-dark: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
         }
 
         body {
-            background-color: var(--background);
-            color: var(--text-light);
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
         }
 
-        h1, h2, h3, h4, .font-heading {
+        /* Brutalist Typography */
+        h1, h2, h3 {
             font-family: 'Outfit', sans-serif;
-            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -2px;
         }
 
         .navbar {
-            background: rgba(2, 6, 23, 0.8) !important;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--neon-cyan);
+            padding: 1.5rem 0;
         }
 
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--neon-cyan) !important;
+        }
+
+        /* Hero Section - Glassmorphism & Brutalism */
         .hero-section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 80px;
+            padding: 180px 0 100px;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            color: #fff;
+            text-shadow: 4px 4px 0px var(--neon-magenta);
+        }
+
+        .hero-title span {
+            display: block;
+            -webkit-text-stroke: 1px var(--neon-cyan);
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            font-weight: 300;
+            margin-bottom: 3rem;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 0px; /* Brutalist sharp corners */
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
         }
 
-        .hero-glow {
+        .glass-card::before {
+            content: '';
             position: absolute;
-            width: 300px;
-            height: 300px;
-            background: var(--primary);
-            filter: blur(120px);
-            opacity: 0.2;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
             z-index: -1;
-            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
         }
 
-        .avatar-container {
+        .glass-card:hover {
+            transform: scale(1.02) rotate(1deg);
+            border-color: transparent;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Avatar styling */
+        .avatar-wrap {
             position: relative;
-            width: 300px;
-            height: 300px;
-            margin: 0 auto;
+            width: 350px;
+            height: 350px;
+        }
+
+        .avatar-wrap::after {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            border: 2px solid var(--neon-magenta);
+            z-index: -1;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         .avatar-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid rgba(139, 92, 246, 0.3);
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+            filter: grayscale(100%) contrast(120%);
+            transition: filter 0.5s;
         }
 
-        .gradient-text {
-            background: linear-gradient(90deg, var(--primary), #c084fc, #60a5fa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 200% auto;
-            animation: shine 3s linear infinite;
+        .avatar-wrap:hover .avatar-img {
+            filter: grayscale(0%);
         }
 
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
-
-        .btn-primary-custom {
-            background-color: var(--primary);
-            border: none;
-            border-radius: 50px;
-            padding: 12px 30px;
-            font-weight: 600;
-            transition: transform 0.3s;
-        }
-
-        .btn-primary-custom:hover {
-            transform: scale(1.05);
-            background-color: #7c3aed;
-        }
-
-        .card-custom {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
+        /* Skill Pills */
+        .skill-pill {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            margin: 0.5rem;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-weight: 700;
             transition: all 0.3s;
         }
 
-        .card-custom:hover {
-            border-color: var(--primary);
-            transform: translateY(-5px);
+        .skill-pill:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 4px 4px 0px var(--neon-magenta);
         }
 
-        .skill-badge {
-            background: rgba(139, 92, 246, 0.1);
-            color: var(--primary);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            display: inline-block;
-            margin: 5px;
-            border: 1px solid rgba(139, 92, 246, 0.2);
+        /* Custom Button */
+        .brutalist-btn {
+            background: var(--neon-magenta);
+            color: #fff;
+            border: none;
+            padding: 1rem 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 8px 8px 0px #fff;
+            transition: all 0.2s;
         }
 
-        .sparkle {
-            position: absolute;
-            color: #fbbf24;
-            animation: twinkle 2s infinite;
+        .brutalist-btn:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px var(--neon-cyan);
         }
 
-        @keyframes twinkle {
-            0%, 100% { opacity: 0; transform: scale(0); }
-            50% { opacity: 1; transform: scale(1); }
+        .section-title {
+            font-size: 3.5rem;
+            margin-bottom: 4rem;
+            text-align: left;
+            position: relative;
         }
 
-        section {
-            padding: 80px 0;
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 8px;
+            background: var(--neon-cyan);
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 6rem 0;
+            background: #000;
+        }
+
+        .footer-logo {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fff;
+            -webkit-text-stroke: 1px var(--neon-magenta);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3.5rem; }
+            .section-title { font-size: 2.5rem; }
+            .avatar-wrap { width: 250px; height: 250px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">PORTFOLIO.</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#visionary">Visionary</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-                    <li class="nav-item"><a class="nav-link text-primary" href="#contact">Contact</a></li>
+            <a class="navbar-brand" href="#">ALEX.DEV</a>
+            <div class="ms-auto">
+                <ul class="navbar-nav d-none d-lg-flex flex-row gap-4">
+                    <li class="nav-item"><a class="nav-link" href="#about">ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">SKILLS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">WORK</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">CONTACT</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section id="about" class="hero-section">
-        <div class="hero-glow" style="top: 10%; left: 10%;"></div>
-        <div class="hero-glow" style="bottom: 10%; right: 10%;"></div>
-        
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-7 text-center text-lg-start">
-                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-2 mb-4">✨ Available for Hire</span>
-                    <h1 class="display-3 fw-black mb-3">Hi, I'm <br><span class="gradient-text">Alex Developer</span></h1>
-                    <p class="lead text-muted mb-5">I'm a <span class="text-white fw-bold">MERN Stack Developer</span> crafting high-performance, visually stunning web applications with modern technologies.</p>
-                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
-                        <button class="btn btn-primary btn-primary-custom d-flex align-items-center gap-2">
-                            Resume <i data-lucide="arrow-right"></i>
-                        </button>
-                        <button class="btn btn-outline-light rounded-pill px-4">Contact Me</button>
+                <div class="col-lg-8">
+                    <h1 class="hero-title">
+                        MERN STACK
+                        <span>DEVELOPER</span>
+                        FRESHER.
+                    </h1>
+                    <p class="hero-subtitle">/ / CRAFTING THE FUTURE OF WEB APPLICATIONS WITH PRECISION.</p>
+                    <div class="mt-5">
+                        <button class="brutalist-btn">View My Resume</button>
                     </div>
                 </div>
-                <div class="col-lg-5 mt-5 mt-lg-0">
-                    <div class="avatar-container">
-                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="Avatar" class="avatar-img">
-                        <div class="sparkle" style="top: 10%; right: 10%;"><i data-lucide="sparkles"></i></div>
-                        <div class="sparkle" style="bottom: 20%; left: 0%;"><i data-lucide="sparkles"></i></div>
+                <div class="col-lg-4 mt-5 mt-lg-0">
+                    <div class="avatar-wrap mx-auto">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="Alex" class="avatar-img">
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="bg-dark bg-opacity-25">
+    <section id="skills" class="py-5">
         <div class="container">
-            <h2 class="text-center mb-5 display-5">Technical Skills</h2>
+            <h2 class="section-title">STACK_OVERVIEW</h2>
             <div class="row g-4">
                 <div class="col-md-4">
-                    <div class="card card-custom h-100 p-4">
-                        <h4 class="mb-4 text-primary">Frontend</h4>
-                        <div>
-                            <span class="skill-badge">HTML5</span>
-                            <span class="skill-badge">CSS3</span>
-                            <span class="skill-badge">JavaScript</span>
-                            <span class="skill-badge">React.js</span>
-                            <span class="skill-badge">Bootstrap</span>
+                    <div class="glass-card h-100">
+                        <h3 class="mb-4 text-white">FRONTEND</h3>
+                        <div class="d-flex flex-wrap">
+                            <span class="skill-pill">HTML5</span>
+                            <span class="skill-pill">CSS3</span>
+                            <span class="skill-pill">JS</span>
+                            <span class="skill-pill">REACT</span>
+                            <span class="skill-pill">BOOTSTRAP</span>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card card-custom h-100 p-4">
-                        <h4 class="mb-4 text-primary">Backend</h4>
-                        <div>
-                            <span class="skill-badge">Node.js</span>
-                            <span class="skill-badge">Express.js</span>
-                            <span class="skill-badge">MongoDB</span>
-                            <span class="skill-badge">REST API</span>
+                    <div class="glass-card h-100">
+                        <h3 class="mb-4 text-white">BACKEND</h3>
+                        <div class="d-flex flex-wrap">
+                            <span class="skill-pill">NODE</span>
+                            <span class="skill-pill">EXPRESS</span>
+                            <span class="skill-pill">MONGODB</span>
+                            <span class="skill-pill">API</span>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card card-custom h-100 p-4">
-                        <h4 class="mb-4 text-primary">Others</h4>
-                        <div>
-                            <span class="skill-badge">Git</span>
-                            <span class="skill-badge">GitHub</span>
-                            <span class="skill-badge">VS Code</span>
-                            <span class="skill-badge">Postman</span>
+                    <div class="glass-card h-100">
+                        <h3 class="mb-4 text-white">SYSTEM</h3>
+                        <div class="d-flex flex-wrap">
+                            <span class="skill-pill">GIT</span>
+                            <span class="skill-pill">GITHUB</span>
+                            <span class="skill-pill">POSTMAN</span>
+                            <span class="skill-pill">VS CODE</span>
                         </div>
                     </div>
                 </div>
@@ -232,41 +291,66 @@
         </div>
     </section>
 
-    <!-- Visionary Section -->
-    <section id="visionary">
+    <section id="visionary" class="py-5">
         <div class="container">
-            <h2 class="text-center mb-5 display-5">Visionary Perspective</h2>
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="card card-custom p-4 h-100">
-                        <h3>Personalization</h3>
-                        <p class="text-muted">I focus on clean code and user-centric design. Every project is an opportunity to learn and implement something new in the JS ecosystem.</p>
+            <h2 class="section-title">VISION_MISSION</h2>
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="glass-card">
+                        <h3 class="text-neon-cyan">MY_PERSPECTIVE</h3>
+                        <p class="mt-4 fs-5 text-secondary-emphasis">I don't just write code; I architect experiences. As a fresher in the MERN stack, my perspective is rooted in modern scalability and pixel-perfect execution.</p>
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <div class="card card-custom p-4 h-100">
-                        <h3>Why Hire Me?</h3>
-                        <p class="text-muted">Passionate about full-stack development, adaptive learner, and a collaborative team player ready to bring value to your organization.</p>
+                <div class="col-lg-6">
+                    <div class="glass-card border-neon-magenta" style="border-color: var(--neon-magenta) !important">
+                        <h3 class="text-neon-magenta">THE_REASON</h3>
+                        <p class="mt-4 fs-5 text-secondary-emphasis">Hire me because I am built for the fast-paced evolution of JavaScript. I bring high-energy commitment and a obsession with technical debt management.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="py-5 border-top border-secondary">
-        <div class="container text-center">
-            <h4 class="mb-4">Connect With Me</h4>
-            <div class="d-flex justify-content-center gap-4 mb-4">
-                <a href="#" class="text-light"><i data-lucide="github"></i></a>
-                <a href="#" class="text-light"><i data-lucide="linkedin"></i></a>
-                <a href="#" class="text-light"><i data-lucide="mail"></i></a>
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mx-auto" style="width: fit-content">GET_IN_TOUCH</h2>
+            <div class="max-w-600 mx-auto mt-5">
+                <form class="glass-card">
+                    <div class="mb-4">
+                        <input type="email" class="form-control bg-transparent text-white border-secondary rounded-0 p-3" placeholder="YOUR EMAIL">
+                    </div>
+                    <div class="mb-4">
+                        <input type="text" class="form-control bg-transparent text-white border-secondary rounded-0 p-3" placeholder="YOUR NAME">
+                    </div>
+                    <div class="mb-4">
+                        <textarea class="form-control bg-transparent text-white border-secondary rounded-0 p-3" rows="5" placeholder="MESSAGE"></textarea>
+                    </div>
+                    <button type="submit" class="brutalist-btn w-100">SEND_SIGNAL</button>
+                </form>
             </div>
-            <p class="text-muted small">© 2026 Alex Developer. Powered by Modern Web Tech.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <div class="footer-logo">ALEX.DEV</div>
+                    <p class="text-muted mt-3">MERN STACK ARCHITECT / / 2026</p>
+                </div>
+                <div class="col-md-6 mt-4 mt-md-0">
+                    <div class="d-flex justify-content-center justify-content-md-end gap-5">
+                        <a href="#" class="text-white"><i data-lucide="linkedin" size="32"></i></a>
+                        <a href="#" class="text-white"><i data-lucide="github" size="32"></i></a>
+                        <a href="#" class="text-white"><i data-lucide="instagram" size="32"></i></a>
+                        <a href="#" class="text-white"><i data-lucide="phone" size="32"></i></a>
+                    </div>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <!-- Bootstrap & Lucide Scripts -->
+    <!-- Bootstrap & Lucide -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         lucide.createIcons();
