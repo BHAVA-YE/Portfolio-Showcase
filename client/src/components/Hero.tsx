@@ -68,13 +68,15 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="relative flex justify-center lg:justify-end"
         >
-          <div className="relative w-80 h-80 md:w-[500px] md:h-[500px]">
+          <div className="relative w-72 h-72 md:w-96 md:h-96">
             <div className="absolute inset-0 bg-gradient-to-tr from-primary to-purple-500 rounded-full opacity-20 blur-3xl animate-pulse" />
-            <img 
-              src={avatarImage} 
-              alt="Developer Avatar" 
-              className="relative w-full h-full object-contain drop-shadow-2xl z-10"
-            />
+            <div className="relative w-full h-full rounded-full border-4 border-primary/30 p-2 overflow-hidden bg-secondary/50 backdrop-blur-sm shadow-2xl z-10">
+              <img 
+                src={avatarImage} 
+                alt="Developer Avatar" 
+                className="w-full h-full object-cover rounded-full"
+              />
+            </div>
           </div>
         </motion.div>
       </div>
