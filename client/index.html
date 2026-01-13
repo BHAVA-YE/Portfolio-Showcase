@@ -24,6 +24,12 @@
             color: #fff;
             font-family: 'Space Grotesk', sans-serif;
             overflow-x: hidden;
+            opacity: 0;
+            animation: fadeInBody 1s ease-out forwards;
+        }
+
+        @keyframes fadeInBody {
+            to { opacity: 1; }
         }
 
         /* Brutalist Typography */
@@ -33,11 +39,33 @@
             letter-spacing: -2px;
         }
 
+        .reveal-text {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+
+        .reveal-text span {
+            display: inline-block;
+            transform: translateY(100%);
+            animation: revealUp 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        @keyframes revealUp {
+            to { transform: translateY(0); }
+        }
+
         .navbar {
             background: rgba(0,0,0,0.8);
             backdrop-filter: blur(20px);
             border-bottom: 2px solid var(--neon-cyan);
             padding: 1.5rem 0;
+            transform: translateY(-100%);
+            animation: navSlide 0.8s ease-out forwards;
+        }
+
+        @keyframes navSlide {
+            to { transform: translateY(0); }
         }
 
         .navbar-brand {
@@ -58,12 +86,24 @@
             margin-bottom: 2rem;
             color: #fff;
             text-shadow: 4px 4px 0px var(--neon-magenta);
+            animation: heroStagger 1s ease-out;
+        }
+
+        @keyframes heroStagger {
+            0% { transform: skewX(-20deg) translateX(-100px); opacity: 0; }
+            100% { transform: skewX(0) translateX(0); opacity: 1; }
         }
 
         .hero-title span {
             display: block;
             -webkit-text-stroke: 1px var(--neon-cyan);
             color: transparent;
+            animation: glowPulse 2s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from { text-shadow: 0 0 5px var(--neon-cyan); }
+            to { text-shadow: 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-magenta); }
         }
 
         .hero-subtitle {
@@ -71,6 +111,12 @@
             color: var(--neon-cyan);
             font-weight: 300;
             margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
         }
 
         .glass-card {
@@ -82,6 +128,13 @@
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardAppear 0.6s ease-out forwards;
+        }
+
+        @keyframes cardAppear {
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .glass-card::before {
@@ -111,6 +164,13 @@
             position: relative;
             width: 350px;
             height: 350px;
+            opacity: 0;
+            animation: avatarPop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s forwards;
+        }
+
+        @keyframes avatarPop {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
         }
 
         .avatar-wrap::after {
@@ -132,11 +192,12 @@
             height: 100%;
             object-fit: cover;
             filter: grayscale(100%) contrast(120%);
-            transition: filter 0.5s;
+            transition: filter 0.5s, transform 0.5s;
         }
 
         .avatar-wrap:hover .avatar-img {
             filter: grayscale(0%);
+            transform: scale(1.1);
         }
 
         /* Skill Pills */
@@ -148,12 +209,20 @@
             color: var(--neon-cyan);
             font-weight: 700;
             transition: all 0.3s;
+            animation: pillBounce 2s infinite alternate;
+            animation-delay: calc(var(--i, 0) * 0.1s);
+        }
+
+        @keyframes pillBounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
         }
 
         .skill-pill:hover {
             background: var(--neon-cyan);
             color: #000;
             box-shadow: 4px 4px 0px var(--neon-magenta);
+            transform: translateY(-8px) scale(1.1);
         }
 
         /* Custom Button */
@@ -166,6 +235,23 @@
             text-transform: uppercase;
             box-shadow: 8px 8px 0px #fff;
             transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brutalist-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .brutalist-btn:hover::after {
+            left: 100%;
         }
 
         .brutalist-btn:hover {
@@ -178,15 +264,21 @@
             margin-bottom: 4rem;
             text-align: left;
             position: relative;
+            overflow: hidden;
         }
 
         .section-title::after {
             content: '';
             display: block;
-            width: 100px;
+            width: 0;
             height: 8px;
             background: var(--neon-cyan);
             margin-top: 1rem;
+            transition: width 1s ease-in-out;
+        }
+
+        .section-title.active::after {
+            width: 100px;
         }
 
         /* Footer */
@@ -201,6 +293,15 @@
             font-weight: 900;
             color: #fff;
             -webkit-text-stroke: 1px var(--neon-magenta);
+            animation: textGlitch 3s infinite;
+        }
+
+        @keyframes textGlitch {
+            0%, 100% { transform: translate(0); }
+            10% { transform: translate(-2px, 2px); }
+            20% { transform: translate(2px, -2px); }
+            30% { transform: translate(-2px, -2px); }
+            40% { transform: translate(2px, 2px); }
         }
 
         @media (max-width: 768px) {
@@ -251,36 +352,36 @@
             <h2 class="section-title">STACK_OVERVIEW</h2>
             <div class="row g-4">
                 <div class="col-md-4">
-                    <div class="glass-card h-100">
+                    <div class="glass-card h-100" style="animation-delay: 0.1s">
                         <h3 class="mb-4 text-white">FRONTEND</h3>
                         <div class="d-flex flex-wrap">
-                            <span class="skill-pill">HTML5</span>
-                            <span class="skill-pill">CSS3</span>
-                            <span class="skill-pill">JS</span>
-                            <span class="skill-pill">REACT</span>
-                            <span class="skill-pill">BOOTSTRAP</span>
+                            <span class="skill-pill" style="--i:1">HTML5</span>
+                            <span class="skill-pill" style="--i:2">CSS3</span>
+                            <span class="skill-pill" style="--i:3">JS</span>
+                            <span class="skill-pill" style="--i:4">REACT</span>
+                            <span class="skill-pill" style="--i:5">BOOTSTRAP</span>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="glass-card h-100">
+                    <div class="glass-card h-100" style="animation-delay: 0.3s">
                         <h3 class="mb-4 text-white">BACKEND</h3>
                         <div class="d-flex flex-wrap">
-                            <span class="skill-pill">NODE</span>
-                            <span class="skill-pill">EXPRESS</span>
-                            <span class="skill-pill">MONGODB</span>
-                            <span class="skill-pill">API</span>
+                            <span class="skill-pill" style="--i:6">NODE</span>
+                            <span class="skill-pill" style="--i:7">EXPRESS</span>
+                            <span class="skill-pill" style="--i:8">MONGODB</span>
+                            <span class="skill-pill" style="--i:9">API</span>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="glass-card h-100">
+                    <div class="glass-card h-100" style="animation-delay: 0.5s">
                         <h3 class="mb-4 text-white">SYSTEM</h3>
                         <div class="d-flex flex-wrap">
-                            <span class="skill-pill">GIT</span>
-                            <span class="skill-pill">GITHUB</span>
-                            <span class="skill-pill">POSTMAN</span>
-                            <span class="skill-pill">VS CODE</span>
+                            <span class="skill-pill" style="--i:10">GIT</span>
+                            <span class="skill-pill" style="--i:11">GITHUB</span>
+                            <span class="skill-pill" style="--i:12">POSTMAN</span>
+                            <span class="skill-pill" style="--i:13">VS CODE</span>
                         </div>
                     </div>
                 </div>
@@ -312,7 +413,7 @@
         <div class="container">
             <h2 class="section-title text-center mx-auto" style="width: fit-content">GET_IN_TOUCH</h2>
             <div class="max-w-600 mx-auto mt-5">
-                <form class="glass-card">
+                <form class="glass-card" style="animation-delay: 0.2s">
                     <div class="mb-4">
                         <input type="email" class="form-control bg-transparent text-white border-secondary rounded-0 p-3" placeholder="YOUR EMAIL">
                     </div>
@@ -327,6 +428,25 @@
             </div>
         </div>
     </section>
+
+    <!-- Scroll Reveal Script -->
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-title').forEach(title => {
+            observer.observe(title);
+        });
+    </script>
 
     <footer>
         <div class="container">
