@@ -36,7 +36,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="about" className="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden bg-[#020617]">
+    <section id="about" className="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden bg-background">
       {/* Background decoration */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         {sparkles.map((delay, i) => (
@@ -46,19 +46,19 @@ export default function Hero() {
           animate={{ 
             scale: [1, 1.2, 1],
             rotate: [0, 90, 0],
-            opacity: [0.1, 0.2, 0.1]
+            opacity: [0.05, 0.1, 0.05]
           }}
           transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-          className="absolute top-20 left-10 w-96 h-96 bg-primary/30 rounded-full blur-[120px]" 
+          className="absolute top-20 left-10 w-96 h-96 bg-primary/20 rounded-full blur-[120px]" 
         />
         <motion.div 
           animate={{ 
             scale: [1.2, 1, 1.2],
             rotate: [0, -90, 0],
-            opacity: [0.1, 0.15, 0.1]
+            opacity: [0.05, 0.08, 0.05]
           }}
           transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[150px]" 
+          className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[150px]" 
         />
       </div>
 
