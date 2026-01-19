@@ -111,8 +111,8 @@ export default function Hero() {
             <motion.p 
               className="text-sm md:text-lg text-muted-foreground max-w-md leading-relaxed font-light line-clamp-3 md:line-clamp-none"
             >
-              I build high-performance web applications with the 
-              MERN stack.
+              I build high-performance web applications with modern
+              technologies.
             </motion.p>
 
             <div className="flex flex-wrap gap-3 md:gap-4 pt-2">

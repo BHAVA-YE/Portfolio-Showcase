@@ -21,7 +21,7 @@ export default function Visionary() {
           </div>
           <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4">Launching My Career</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            My journey as a MERN Stack Developer, driven by passion and a hunger for innovation.
+            My journey as a Developer, driven by passion and a hunger for innovation.
           </p>
         </motion.div>
 
@@ -84,7 +84,7 @@ export default function Visionary() {
                   
                   <ul className="space-y-4">
                     {[
-                      "Strong foundation in MERN stack development",
+                      "Strong foundation in modern web development",
                       "Ability to build full-stack applications from scratch",
                       "Understanding of modern development workflows",
                       "Passion for solving complex logical problems",

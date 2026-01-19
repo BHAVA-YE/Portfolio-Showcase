@@ -43,7 +43,7 @@ export default function Projects() {
         >
           <h2 className="text-3xl md:text-5xl font-bold font-heading">Featured Projects</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            I have worked on a wide range of projects. Here are some of my recent MERN stack applications.
+            I have worked on a wide range of projects. Here are some of my recent applications.
           </p>
         </motion.div>
 

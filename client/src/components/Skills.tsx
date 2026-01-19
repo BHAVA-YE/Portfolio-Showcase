@@ -12,13 +12,13 @@ const skillCategories = [
   {
     title: "Backend Development",
     icon: <Database className="w-10 h-10 text-primary mb-4" />,
-    skills: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Mongoose", "JWT Auth"],
+    skills: ["Node.js", "Express.js", "MongoDB", "REST APIs", "SQL", "Authentication"],
     color: "from-green-500/10 to-green-500/5"
   },
   {
     title: "Tools & Others",
     icon: <Wrench className="w-10 h-10 text-primary mb-4" />,
-    skills: ["Git", "GitHub", "VS Code", "Postman", "Chrome DevTools", "Vercel/Netlify"],
+    skills: ["Git", "GitHub", "VS Code", "Postman", "Chrome DevTools", "Command Line"],
     color: "from-orange-500/10 to-orange-500/5"
   }
 ];
