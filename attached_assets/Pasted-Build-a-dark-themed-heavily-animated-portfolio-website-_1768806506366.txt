@@ -1,0 +1,58 @@
+Build a dark-themed, heavily animated portfolio website using React.js, Framer Motion, Three.js, and Particles.js. 
+The site must be fully responsive for mobile, tablet, and desktop, with cinematic fullpage transitions between sections.
+
+Sections (each on a separate page with unique animation styles):
+
+1. Hero + About Me:
+   - Display my name and multiple job roles (rotating text effect).
+   - Interactive particles background (Particles.js) reacting to mouse movement.
+   - 3D animated icons (Three.js) floating around.
+   - Gradient blur animations behind text.
+   - About Me: photo (animated fade-in), profession, achievements.
+   - Button: "Visit Resume" with glowing hover effect.
+
+2. Skills:
+   - Title: "My Skills"
+   - Three animated skill groups:
+     a) Frontend: HTML, CSS, JavaScript, Bootstrap, ReactJS
+     b) Backend: MongoDB, Node.js, API, ExpressJS
+     c) Others: Git, GitHub, Postman, VS Code, Chrome Dev Tools
+   - Use animated counters/bars and motion pop-ins for icons.
+
+3. Visionary:
+   - Title: "Launching My Career: A Fresher Perspective on MERN Stack Developer"
+   - Two animated panels:
+     a) Personalisation (strengths, adaptability, inclusivity, growth mindset)
+     b) Reason to Hire Me (quick learner, MERN proficiency, documentation skills, teamwork, resilience)
+
+4. Projects:
+   - Title: "My MERN Stack Creations"
+   - Grid or carousel of projects with lazy loading.
+   - Each project card has 3D hover animation.
+   - Buttons: "View Website" and "View Code on GitHub" with neon hover glow.
+
+5. Education:
+   - Title: "My Education"
+   - Animated timeline or card layout.
+   - MCA degree + certifications (AI/ML using Python, ISO/IEC 27001:2022).
+   - Smooth fade-in transitions per entry.
+
+6. Contact:
+   - Title: "Get in Touch"
+   - Interactive form with validation (Email, Name, Subject, Message).
+   - Animated send success (confetti or glowing checkmark).
+
+7. Extras:
+   - Featured Articles: blog list with fade-in effects.
+   - Coding Profiles: cards linking to GitHub, LeetCode, SkillRack, etc., with motion pop-ins.
+
+8. Footer:
+   - Quick links: About, Skills, Visionary, Projects, Education.
+   - Social icons: Phone, Email, LinkedIn, Instagram, GitHub, YouTube, Twitter, WhatsApp.
+   - Animated hover effects for icons.
+
+Visual/UX Requirements:
+- Animated gradient blur backgrounds.
+- Particles interact with mouse movement.
+- Each section feels like a mini interactive experience.
+- Transitions must be cinematic and fluid.
