@@ -140,21 +140,36 @@ export default function Hero() {
             </motion.p>
 
             <div className="flex flex-wrap gap-3 md:gap-4 pt-2">
-              <Button 
-                size="sm" 
-                className="rounded-full gap-2 md:h-12 md:px-6 relative group overflow-hidden"
-                onClick={() => window.open("/attached_assets/ATS_resume_img_1768910911917.pdf", "_blank")}
+              <motion.div
+                whileHover={{ scale: 1.05, rotateY: 15, rotateX: 5 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                className="perspective-1000"
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  Resume <ArrowRight className="w-4 h-4" />
-                </span>
-                <motion.div
-                  className="absolute inset-0 bg-white/20"
-                  initial={{ x: "-100%" }}
-                  whileHover={{ x: "100%" }}
-                  transition={{ duration: 0.5 }}
-                />
-              </Button>
+                <Button 
+                  size="sm" 
+                  className="rounded-full gap-2 md:h-12 md:px-6 relative group overflow-hidden shadow-xl shadow-primary/20 hover:shadow-primary/40 transition-all duration-300"
+                  onClick={() => {
+                    const link = document.createElement('a');
+                    link.href = "/attached_assets/ATS_resume_img_1768910911917.pdf";
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                  }}
+                >
+                  <span className="relative z-10 flex items-center gap-2 font-bold tracking-wide">
+                    Resume <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                    initial={{ x: "-100%" }}
+                    whileHover={{ x: "100%" }}
+                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                  />
+                </Button>
+              </motion.div>
             </div>
           </motion.div>
 
