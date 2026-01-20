@@ -4,28 +4,20 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const education = [
   {
-    degree: "Master of Science in Artificial Intelligence",
-    institution: "Global Institute of Technology",
+    degree: "MCA - Computer Application",
+    institution: "MIET Arts and Science College",
     year: "2024 - 2026",
     location: "City, State",
-    grade: "GPA: 3.9/4.0",
-    details: "Specializing in Machine Learning and Natural Language Processing. Researching on LLM optimization techniques."
+    grade: "Percentage: 78%",
+    details: "Focusing on advanced computer applications and software development."
   },
   {
-    degree: "Bachelor of Technology in Computer Science",
-    institution: "Tech University of Engineering",
-    year: "2020 - 2024",
+    degree: "BCA - Computer Application",
+    institution: "Holy Cross College",
+    year: "2021 - 2024",
     location: "City, State",
-    grade: "CGPA: 8.5/10",
-    details: "Focused on Data Structures, Algorithms, and Web Development. Lead of the Coding Club."
-  },
-  {
-    degree: "Higher Secondary Education",
-    institution: "City Model High School",
-    year: "2018 - 2020",
-    location: "City, State",
-    grade: "Percentage: 90%",
-    details: "Specialized in Science with Computer Science. Won regional science fair."
+    grade: "GPA: 6.74",
+    details: "Foundational studies in computer science and applications."
   }
 ];
 

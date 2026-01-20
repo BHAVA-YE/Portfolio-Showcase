@@ -122,7 +122,7 @@ export default function Hero() {
               <motion.span 
                 className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-blue-400 bg-[length:200%_auto] animate-gradient flex items-center gap-2"
               >
-                Alex
+                BHAVAHARINI I P
                 <motion.span
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
@@ -140,7 +140,11 @@ export default function Hero() {
             </motion.p>
 
             <div className="flex flex-wrap gap-3 md:gap-4 pt-2">
-              <Button size="sm" className="rounded-full gap-2 md:h-12 md:px-6 relative group overflow-hidden">
+              <Button 
+                size="sm" 
+                className="rounded-full gap-2 md:h-12 md:px-6 relative group overflow-hidden"
+                onClick={() => window.open("/attached_assets/ATS_resume_img_1768910911917.pdf", "_blank")}
+              >
                 <span className="relative z-10 flex items-center gap-2">
                   Resume <ArrowRight className="w-4 h-4" />
                 </span>
