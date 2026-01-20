@@ -16,11 +16,11 @@ const projects = [
     color: "#8b5cf6"
   },
   {
-    title: "Student Management System",
-    description: "Developed a Student Management System using Angular, Spring Boot, REST APIs, and MySQL to perform complete CRUD operations. Designed and implemented a responsive UI with seamless backend integration for efficient data handling.",
-    tags: ["Angular", "Spring Boot", "MySQL", "REST API"],
-    demoLink: "#",
-    codeLink: "#",
+    title: "Wander Woman",
+    description: "Developed a comprehensive travel platform using React, Express.js, MongoDB, and REST APIs. Designed and implemented a responsive UI with seamless backend integration for efficient data handling.",
+    tags: ["React", "Express.js", "MongoDB", "REST API"],
+    demoLink: "http://localhost:5000",
+    codeLink: "https://github.com/BHAVA-YE/Bookmanagement",
     color: "#06b6d4"
   },
   {
