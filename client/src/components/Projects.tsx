@@ -16,9 +16,9 @@ const projects = [
     color: "#8b5cf6"
   },
   {
-    title: "Task Management App",
-    description: "A collaborative task manager with real-time updates, drag-and-drop interface, and team workspaces.",
-    tags: ["MERN", "Socket.io", "Tailwind", "JWT"],
+    title: "Student Management System",
+    description: "Developed a Student Management System using Angular, Spring Boot, REST APIs, and MySQL to perform complete CRUD operations. Designed and implemented a responsive UI with seamless backend integration for efficient data handling.",
+    tags: ["Angular", "Spring Boot", "MySQL", "REST API"],
     demoLink: "#",
     codeLink: "#",
     color: "#06b6d4"
