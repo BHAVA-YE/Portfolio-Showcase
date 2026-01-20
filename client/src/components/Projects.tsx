@@ -8,11 +8,11 @@ import { Float, MeshWobbleMaterial, Box } from "@react-three/drei";
 
 const projects = [
   {
-    title: "E-Commerce Platform",
-    description: "A full-featured online store with cart functionality, user authentication, and payment integration.",
-    tags: ["React", "Node.js", "MongoDB", "Redux"],
-    demoLink: "#",
-    codeLink: "#",
+    title: "Book Management",
+    description: "A comprehensive system for managing book collections, featuring search, categorization, and inventory tracking.",
+    tags: ["React", "Spring Boot", "MySQL", "REST API"],
+    demoLink: "http://localhost:5000",
+    codeLink: "https://github.com/BHAVA-YE/Bookmanagement",
     color: "#8b5cf6"
   },
   {
@@ -73,10 +73,17 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
         </CardContent>
         
         <CardFooter className="grid grid-cols-2 gap-4">
-          <Button variant="outline" className="w-full gap-2 text-xs h-9 hover:bg-primary hover:text-primary-foreground transition-all">
+          <Button 
+            variant="outline" 
+            className="w-full gap-2 text-xs h-9 hover:bg-primary hover:text-primary-foreground transition-all"
+            onClick={() => project.demoLink !== "#" && window.open(project.demoLink, "_blank")}
+          >
             <ExternalLink className="w-3.5 h-3.5" /> View Site
           </Button>
-          <Button className="w-full gap-2 text-xs h-9 shadow-lg shadow-primary/20">
+          <Button 
+            className="w-full gap-2 text-xs h-9 shadow-lg shadow-primary/20"
+            onClick={() => project.codeLink !== "#" && window.open(project.codeLink, "_blank")}
+          >
             <Github className="w-3.5 h-3.5" /> View Code
           </Button>
         </CardFooter>
