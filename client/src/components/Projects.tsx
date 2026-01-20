@@ -17,7 +17,7 @@ const projects = [
   },
   {
     title: "Wander Woman",
-    description: "Developed a comprehensive travel platform using React, Express.js, MongoDB, and REST APIs. Designed and implemented a responsive UI with seamless backend integration for efficient data handling.",
+    description: "Built a beginner‑level MERN application called Wander Woman to explore CRUD operations and user interaction. Implemented responsive React UI with Express APIs and MongoDB integration for managing travel experiences.",
     tags: ["React", "Express.js", "MongoDB", "REST API"],
     demoLink: "http://localhost:5000",
     codeLink: "https://github.com/BHAVA-YE/Bookmanagement",
