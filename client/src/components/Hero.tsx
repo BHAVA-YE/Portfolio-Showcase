@@ -61,6 +61,37 @@ export default function Hero() {
     <section id="about" className="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden bg-background">
       <MouseParticles />
       
+      {/* Sparkling Background Particles */}
+      <div className="absolute inset-0 pointer-events-none z-0">
+        {[...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute bg-primary/40 rounded-full blur-[2px]"
+            initial={{ 
+              x: Math.random() * 100 + "%", 
+              y: Math.random() * 100 + "%",
+              scale: 0,
+              opacity: 0 
+            }}
+            animate={{ 
+              scale: [0, 1, 0],
+              opacity: [0, 0.8, 0],
+              y: [null, "-=100"] 
+            }}
+            transition={{ 
+              duration: Math.random() * 3 + 2,
+              repeat: Infinity,
+              delay: Math.random() * 5,
+              ease: "easeInOut"
+            }}
+            style={{
+              width: Math.random() * 4 + 2 + "px",
+              height: Math.random() * 4 + 2 + "px",
+            }}
+          />
+        ))}
+      </div>
+
       {/* Background decoration */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         {sparkles.map((delay, i) => (

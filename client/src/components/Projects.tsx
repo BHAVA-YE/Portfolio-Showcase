@@ -41,7 +41,31 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
       viewport={{ once: true }}
       transition={{ delay: index * 0.2 }}
     >
-      <Card className="h-full border-border/50 flex flex-col overflow-hidden hover:border-primary/50 transition-all hover:shadow-2xl hover:shadow-primary/10 group bg-card/50 backdrop-blur-sm">
+      <Card className="h-full border-border/50 flex flex-col overflow-hidden hover:border-primary/50 transition-all hover:shadow-2xl hover:shadow-primary/10 group bg-card/50 backdrop-blur-sm relative">
+        {/* Sparkling overlay for cards */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity">
+          {[...Array(10)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute bg-white rounded-full"
+              initial={{ 
+                x: Math.random() * 100 + "%", 
+                y: Math.random() * 100 + "%",
+                scale: 0 
+              }}
+              animate={{ 
+                scale: [0, 1, 0],
+                opacity: [0, 1, 0] 
+              }}
+              transition={{ 
+                duration: 1 + Math.random(),
+                repeat: Infinity,
+                delay: Math.random()
+              }}
+              style={{ width: "2px", height: "2px" }}
+            />
+          ))}
+        </div>
         <div className="h-48 w-full relative overflow-hidden bg-secondary/20">
           <Canvas camera={{ position: [0, 0, 3] }}>
             <ambientLight intensity={1} />
