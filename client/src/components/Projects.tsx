@@ -8,9 +8,9 @@ import { Float, MeshWobbleMaterial, Box } from "@react-three/drei";
 
 const projects = [
   {
-    title: "Book Management",
-    description: "A comprehensive system for managing book collections, featuring search, categorization, and inventory tracking.",
-    tags: ["React", "Spring Boot", "MySQL", "REST API"],
+    title: "Student Management System",
+    description: "Developed a Student Management System using Angular, Spring Boot, REST APIs, and MySQL to perform complete CRUD operations. Designed and implemented a responsive UI with seamless backend integration for efficient data handling.",
+    tags: ["Angular", "Spring Boot", "MySQL", "REST API"],
     demoLink: "http://localhost:5000",
     codeLink: "https://github.com/BHAVA-YE/Bookmanagement",
     color: "#8b5cf6"
@@ -24,11 +24,11 @@ const projects = [
     color: "#06b6d4"
   },
   {
-    title: "Social Media Dashboard",
-    description: "Analytics dashboard for tracking social media metrics with interactive charts and data visualization.",
-    tags: ["React", "Recharts", "Express", "API"],
-    demoLink: "#",
-    codeLink: "#",
+    title: "Travel Now",
+    description: "Developed an advanced MERN stack web application Travel Now featuring complete accommodation booking modules. Designed inclusive, user‑centric interfaces with React, integrated Express APIs, and MongoDB for seamless search, booking, and management of travel stays.",
+    tags: ["React", "Express.js", "MongoDB", "REST API"],
+    demoLink: "http://localhost:5000",
+    codeLink: "https://github.com/BHAVA-YE/Travel-Now.git",
     color: "#ef4444"
   }
 ];
