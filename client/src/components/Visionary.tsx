@@ -32,8 +32,9 @@ export default function Visionary() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
+            whileHover={{ y: -5 }}
           >
-            <Card className="h-full border-border/50 bg-gradient-to-br from-card to-card/50">
+            <Card className="h-full border-border/50 bg-gradient-to-br from-card to-card/50 hover:border-primary/30 transition-all duration-300 hover:shadow-xl">
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
                   <User className="w-6 h-6 text-primary" />

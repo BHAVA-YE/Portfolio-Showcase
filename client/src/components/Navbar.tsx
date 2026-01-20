@@ -81,7 +81,12 @@ export default function Navbar() {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
             </a>
           ))}
-          <Button variant="ghost" size="icon" onClick={toggleTheme} className="ml-4">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={toggleTheme} 
+            className="ml-4 hover:bg-primary/20 hover:text-primary transition-all duration-300 hover:rotate-12 active:scale-95"
+          >
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
         </div>

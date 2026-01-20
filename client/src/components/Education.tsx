@@ -46,12 +46,13 @@ export default function Education() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.2 }}
-                className="relative pl-8 md:pl-12"
+                whileHover={{ x: 5 }}
+                className="relative pl-8 md:pl-12 group"
               >
                 {/* Timeline Dot */}
-                <div className="absolute -left-[5px] top-2 w-3 h-3 rounded-full bg-primary ring-4 ring-background" />
+                <div className="absolute -left-[5px] top-2 w-3 h-3 rounded-full bg-primary ring-4 ring-background group-hover:scale-150 transition-transform" />
                 
-                <Card className="border-border/50 bg-card hover:bg-card/80 transition-colors">
+                <Card className="border-border/50 bg-card hover:bg-card/80 transition-all duration-300 hover:border-primary/30 hover:shadow-lg">
                   <CardContent className="p-6">
                     <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                       <div>
