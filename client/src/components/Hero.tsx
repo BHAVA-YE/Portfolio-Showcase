@@ -1,8 +1,10 @@
-import { motion } from "framer-motion";
+import { motion, useAnimation } from "framer-motion";
 import { ArrowRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import avatarImage from "@assets/generated_images/professional_developer_avatar_illustration.png";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Sphere, MeshDistortMaterial, Float } from "@react-three/drei";
 
 const Sparkle = ({ delay }: { delay: number }) => (
   <motion.div
@@ -28,6 +30,26 @@ const Sparkle = ({ delay }: { delay: number }) => (
   </motion.div>
 );
 
+function MouseParticles() {
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePos({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  return (
+    <motion.div
+      animate={{ x: mousePos.x - 200, y: mousePos.y - 200 }}
+      transition={{ type: "spring", damping: 30, stiffness: 200, mass: 0.5 }}
+      className="fixed pointer-events-none z-50 w-[400px] h-[400px] rounded-full bg-primary/10 blur-[100px]"
+    />
+  );
+}
+
 export default function Hero() {
   const [sparkles, setSparkles] = useState<number[]>([]);
 
@@ -37,6 +59,8 @@ export default function Hero() {
 
   return (
     <section id="about" className="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden bg-background">
+      <MouseParticles />
+      
       {/* Background decoration */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         {sparkles.map((delay, i) => (
@@ -66,7 +90,8 @@ export default function Hero() {
         <div className="flex flex-row items-center justify-center gap-8 md:gap-16">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ 
               type: "spring",
               damping: 20,
@@ -75,7 +100,6 @@ export default function Hero() {
             }}
             className="flex-1 space-y-6 text-left relative"
           >
-            {/* Contextual Sparkles */}
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
@@ -88,7 +112,7 @@ export default function Hero() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.5, type: "spring" }}
-              className="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary text-[10px] md:text-sm font-bold border border-primary/30 shadow-[0_0_15px_rgba(139,92,246,0.3)]"
+              className="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary text-[10px] md:text-sm font-bold border border-primary/30"
             >
               🚀 Available
             </motion.div>
@@ -132,28 +156,40 @@ export default function Hero() {
 
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
             transition={{ 
               type: "spring",
               duration: 1.2 
             }}
-            className="shrink-0 relative flex justify-center"
+            className="shrink-0 relative flex justify-center items-center"
           >
-            {/* Orbital Sparkles */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-[-40px] pointer-events-none"
-            >
-              <Sparkles className="absolute top-0 left-1/2 text-primary/40" size={24} />
-              <Sparkles className="absolute bottom-0 left-1/2 text-purple-400/40" size={20} />
-            </motion.div>
+            <div className="absolute w-[150%] h-[150%] -z-10">
+              <Canvas camera={ { position: [0, 0, 5] } }>
+                <ambientLight intensity={1} />
+                <directionalLight position={[2, 2, 2]} />
+                <Float speed={2} rotationIntensity={1} floatIntensity={1}>
+                  <Sphere args={[1, 100, 200]} scale={2.4}>
+                    <MeshDistortMaterial
+                      color="#8b5cf6"
+                      attach="material"
+                      distort={0.4}
+                      speed={1.5}
+                      roughness={0}
+                      transparent
+                      opacity={0.1}
+                    />
+                  </Sphere>
+                </Float>
+              </Canvas>
+            </div>
 
             <div className="relative w-40 h-40 md:w-64 md:h-64 lg:w-80 lg:h-80">
               <div className="absolute inset-0 bg-gradient-to-tr from-primary to-purple-500 rounded-full opacity-30 blur-[60px] animate-pulse" />
               
               <motion.div 
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.05, rotate: 5 }}
+                transition={{ type: "spring", stiffness: 300 }}
                 className="relative w-full h-full rounded-full border-4 md:border-8 border-primary/20 p-2 md:p-4 overflow-hidden bg-secondary/20 backdrop-blur-xl shadow-2xl z-10"
               >
                 <img 
@@ -161,18 +197,6 @@ export default function Hero() {
                   alt="Developer Avatar" 
                   className="w-full h-full object-cover rounded-full"
                 />
-              </motion.div>
-              
-              {/* Floating Sparkle on Image */}
-              <motion.div
-                animate={{ 
-                  y: [0, -10, 0],
-                  opacity: [0.5, 1, 0.5]
-                }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute top-2 right-2 text-yellow-300 z-20"
-              >
-                <Sparkles size={24} />
               </motion.div>
             </div>
           </motion.div>
