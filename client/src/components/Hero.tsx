@@ -1,7 +1,7 @@
 import { motion, useAnimation } from "framer-motion";
 import { ArrowRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import avatarImage from "@assets/generated_images/professional_developer_avatar_illustration.png";
+import avatarImage from "@/assets/avatar.jpg";
 import { useEffect, useState, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial, Float } from "@react-three/drei";
