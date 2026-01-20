@@ -4,6 +4,14 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const education = [
   {
+    degree: "Master of Science in Artificial Intelligence",
+    institution: "Global Institute of Technology",
+    year: "2024 - 2026",
+    location: "City, State",
+    grade: "GPA: 3.9/4.0",
+    details: "Specializing in Machine Learning and Natural Language Processing. Researching on LLM optimization techniques."
+  },
+  {
     degree: "Bachelor of Technology in Computer Science",
     institution: "Tech University of Engineering",
     year: "2020 - 2024",
