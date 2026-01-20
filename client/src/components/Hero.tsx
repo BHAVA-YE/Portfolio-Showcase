@@ -141,14 +141,19 @@ export default function Hero() {
 
             <div className="flex flex-wrap gap-3 md:gap-4 pt-2">
               <motion.div
-                whileHover={{ scale: 1.05, rotateY: 15, rotateX: 5 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                className="perspective-1000"
+                whileHover={{ 
+                  scale: 1.1, 
+                  rotateY: 25, 
+                  rotateX: 15,
+                  translateZ: 50,
+                  transition: { type: "spring", stiffness: 400, damping: 15 }
+                }}
+                whileTap={{ scale: 0.9, translateZ: 0 }}
+                className="perspective-1000 preserve-3d"
               >
                 <Button 
                   size="sm" 
-                  className="rounded-full gap-2 md:h-12 md:px-6 relative group overflow-hidden shadow-xl shadow-primary/20 hover:shadow-primary/40 transition-all duration-300"
+                  className="rounded-full gap-2 md:h-12 md:px-6 relative group overflow-hidden shadow-[0_20px_50px_rgba(139,92,246,0.3)] hover:shadow-[0_25px_60px_rgba(236,72,153,0.4)] transition-all duration-500 bg-primary hover:bg-gradient-to-r hover:from-pink-500 hover:to-rose-500 border-none"
                   onClick={() => {
                     const link = document.createElement('a');
                     link.href = "/attached_assets/ATS_resume_img_1768910911917.pdf";
@@ -159,14 +164,23 @@ export default function Hero() {
                     document.body.removeChild(link);
                   }}
                 >
-                  <span className="relative z-10 flex items-center gap-2 font-bold tracking-wide">
-                    Resume <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <motion.div 
+                    className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    initial={false}
+                  />
+                  <span className="relative z-10 flex items-center gap-2 font-black tracking-widest uppercase text-xs md:text-sm">
+                    Resume <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform duration-500" />
                   </span>
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                    initial={{ x: "-100%" }}
-                    whileHover={{ x: "100%" }}
-                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                    animate={{
+                      x: ["-100%", "200%"],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
                   />
                 </Button>
               </motion.div>
