@@ -156,7 +156,7 @@ export default function Hero() {
                   className="rounded-full gap-2 md:h-12 md:px-6 relative group overflow-hidden shadow-[0_20px_50px_rgba(139,92,246,0.3)] hover:shadow-[0_25px_60px_rgba(236,72,153,0.4)] transition-all duration-500 bg-primary hover:bg-gradient-to-r hover:from-pink-500 hover:to-rose-500 border-none"
                   onClick={() => {
                     const link = document.createElement('a');
-                    link.href = "/attached_assets/ATS_resume_img_1768910911917.pdf";
+                    link.href = "/assets/resume.pdf";
                     link.target = "_blank";
                     link.rel = "noopener noreferrer";
                     document.body.appendChild(link);

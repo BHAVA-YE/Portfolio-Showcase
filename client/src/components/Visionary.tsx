@@ -47,10 +47,6 @@ export default function Visionary() {
                 </p>
                 <div className="grid gap-4 mt-6">
                   <div className="p-4 rounded-lg bg-secondary/50 border border-border/50">
-                    <h4 className="font-semibold text-foreground mb-1">Age</h4>
-                    <p className="text-sm text-muted-foreground">22 Years</p>
-                  </div>
-                  <div className="p-4 rounded-lg bg-secondary/50 border border-border/50">
                     <h4 className="font-semibold text-foreground mb-1">Adaptive Learner</h4>
                     <p className="text-sm text-muted-foreground">Constantly exploring new technologies and best practices in the JS ecosystem.</p>
                   </div>
