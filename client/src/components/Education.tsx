@@ -7,7 +7,7 @@ const education = [
     degree: "MCA - Computer Application",
     institution: "MIET Arts and Science College",
     year: "2024 - 2026",
-    location: "City, State",
+    location: "Tiruchirappalli, TamilNadu",
     grade: "Percentage: 78%",
     details: "Focusing on advanced computer applications and software development."
   },
@@ -15,9 +15,17 @@ const education = [
     degree: "BCA - Computer Application",
     institution: "Holy Cross College",
     year: "2021 - 2024",
-    location: "City, State",
+    location: "Tiruchirappalli, TamilNadu",
     grade: "GPA: 6.74",
     details: "Foundational studies in computer science and applications."
+  },
+  {
+    degree: "Higher Secondary (12th Std) - Computer Science Group",
+    institution: "Holy Cross Girl's Hr Sec School",
+    year: "2019 - 2021",
+    location: "Tiruchirappalli, TamilNadu",
+    grade: "Percentage: 76%",
+    details: "Specialized in Computer Science, Mathematics, Physics, and Chemistry."
   }
 ];
 
